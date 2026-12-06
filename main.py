@@ -12,7 +12,7 @@ SETUP = (
     "\u2014 until the bill charged my table for the micrometeorite pit in the glass, "
 )
 PUNCHLINE = (
-    "then the ma\u00eatre d' sold me a ticket, one breath of oxygen, "
+    "then the ma\u00eetre d' sold me a ticket, one breath of oxygen, "
     "to look through the hole."
 )
 
