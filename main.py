@@ -1,28 +1,34 @@
-"""One-sentence review of a restaurant on the Moon, for make.fun.
+"""One-sentence Moon restaurant review for make.fun.
 
-Writes the review to entry.txt in the output directory and prints it.
+Prints the review and writes it to entry.txt in the output directory.
 """
 
 import os
 
-
-def load_review():
-    return (
-        "Earthrise through the crater window was worth four stars, and I would "
-        "have stayed for a second course \u2014 until the bill charged my table "
-        "for the micrometeorite pit in the glass, then charged me admission to "
-        "look through the repair."
+def build_review():
+    """Assemble the one-sentence review from its two halves."""
+    praise = (
+        "Earthrise through the crater window was worth four stars, and I "
+        "would have stayed for a second course"
     )
+    complaint = (
+        "until the bill charged my table for the micrometeorite pit in the "
+        "glass, then the maître d’ sold me a ticket to look "
+        "through the hole."
+    )
+    return praise + " — " + complaint
+
+
+REVIEW = build_review()
 
 
 def main():
-    review = load_review()
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    entry_path = os.path.join(out_dir, "entry.txt")
-    with open(entry_path, "w", encoding="utf-8") as handle:
-        handle.write(review)
-    print(review)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as f:
+        f.write(REVIEW)
+    print(REVIEW)
 
 
 if __name__ == "__main__":
